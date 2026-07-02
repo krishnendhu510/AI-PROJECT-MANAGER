@@ -839,17 +839,11 @@ export default function AssistantPage() {
         )}
  
         {/* ── View Tabs ── */}
-        <div className="view-tabs">
-          <button className={`view-tab ${boardView==="board"?"view-tab-active":""}`} onClick={()=>setBoardView("board")}>
-            📋 Board
-          </button>
-          <button className={`view-tab ${boardView==="week"?"view-tab-active":""}`} onClick={()=>setBoardView("week")}>
-            📆 This Week <span className="view-tab-badge">{weekTasks.length}</span>
-          </button>
-          <button className={`view-tab ${boardView==="archive"?"view-tab-active":""}`} onClick={()=>setBoardView("archive")}>
-            🗃 Archive <span className="view-tab-badge">{archivedTasks.length}</span>
-          </button>
-        </div>
+<div className="view-tabs">
+  <button className={`view-tab ${boardView==="board"?"view-tab-active":""}`} onClick={()=>setBoardView("board")}>
+    📋 Board
+  </button>
+</div>
  
         {/* ── BOARD VIEW ── */}
         {boardView==="board" && (
