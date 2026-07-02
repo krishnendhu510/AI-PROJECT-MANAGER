@@ -16,8 +16,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "https://ai-project-manager-xyz.vercel.app",  # your actual Vercel URL
-        "*"
+        "https://ai-project-manager-liart.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
