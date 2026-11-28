@@ -204,7 +204,10 @@ export default function AssistantPage() {
       await api.post("/projects", null, { params: { title: newProjectInput.trim() } });
       await fetchProjects();
       setNewProjectInput(""); setShowNewProject(false);
-    } catch (e) { console.log(e); }
+    } catch (e) {
+      console.log(e);
+      showReminder("❌ Could not save project: " + (e.response?.data?.detail || e.message));
+    }
   };
  
   /* ── welcome ── */

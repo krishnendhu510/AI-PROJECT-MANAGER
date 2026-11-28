@@ -7,10 +7,16 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-# Create Groq client
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
+_client = None
+
+
+def get_client():
+    # Created lazily so a missing GROQ_API_KEY only breaks AI features,
+    # not the whole API at startup.
+    global _client
+    if _client is None:
+        _client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+    return _client
 
 def extract_task_info(user_input):
 
@@ -45,7 +51,7 @@ User Input:
 {user_input}
 """
 
-    response = client.chat.completions.create(
+    response = get_client().chat.completions.create(
         model="llama-3.3-70b-versatile",
         messages=[
             {

@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from app.database.db import SessionLocal
 from app.models.project import Project
@@ -10,6 +11,16 @@ router = APIRouter()
 @router.post("/projects")
 def create_project(title: str, db: Session = Depends(get_db),
                    current_user: User = Depends(get_current_user)):
+    title = title.strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Project title is required")
+    # Same user + same title (case-insensitive) -> return the existing project
+    existing = db.query(Project).filter(
+        Project.user_id == current_user.id,
+        func.lower(Project.title) == title.lower(),
+    ).first()
+    if existing:
+        return existing
     project = Project(title=title, user_id=current_user.id)
     db.add(project)
     db.commit()
